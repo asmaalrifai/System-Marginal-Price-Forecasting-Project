@@ -5,9 +5,9 @@ from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
 import matplotlib.pyplot as plt
 
 # Load your trained model
-#model = load_model('gru_model.keras')
+model = load_model('gru_model.keras')
 #model = load_model('transformer_model.keras')
-model = load_model('lstm_electricity_model.keras')
+#model = load_model('lstm_electricity_model.keras')
 
 # Load the cleaned data
 data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\pre\\pre2.csv')
@@ -28,14 +28,12 @@ if data is None or realdata is None:
 
 # Modelin beklediği sütunlar
 expected_columns =     [
-    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30","Dolar",
+    "Ptfdolar_Lag30", "Dolar",
     "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",
     "Izmir_temp", "Izmir_humidity",
-    "Adana_temp", "Adana_humidity",
-    "Gaziantep_temp", "Gaziantep_humidity",
-    "Hour", "Is_Weekend", "Day/Night"
+    "Is_Weekend", "Mevsim", "Day/Night"
 ] # Modelde kullanılan sütunlar
 
 # Iterate over each row for recursive prediction

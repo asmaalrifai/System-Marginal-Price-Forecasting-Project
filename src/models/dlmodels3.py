@@ -14,7 +14,7 @@ data = pd.read_csv('22-23.csv')
 # Define features and target variable
 target_column = "Ptfdolar"
 feature_columns = [
-    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30",
+    "Ptfdolar_Lag30",
     "Dolar", "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",
