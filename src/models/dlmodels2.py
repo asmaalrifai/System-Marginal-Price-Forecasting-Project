@@ -9,7 +9,7 @@ from sklearn.metrics import mean_squared_error, r2_score
 import matplotlib.pyplot as plt
 # Gru Model
 # Load the dataset
-data = pd.read_csv('22-23.csv')
+data = pd.read_csv('actualdata.csv')
 
 # Drop unnecessary columns
 unnecessary_columns = [
@@ -30,9 +30,7 @@ feature_columns = [
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",
     "Izmir_temp", "Izmir_humidity",
-    "Adana_temp", "Adana_humidity",
-    "Gaziantep_temp", "Gaziantep_humidity",
-    "Hour", "Is_Weekend", "Mevsim", "Day/Night"
+    "Is_Weekend", "Mevsim", "Day/Night"
 ]
 
 X = data[feature_columns].values

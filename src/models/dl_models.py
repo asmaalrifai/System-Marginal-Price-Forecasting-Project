@@ -16,13 +16,13 @@ data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\le
 #data['Is_Weekend'] = data['Is_Weekend'].apply(lambda x: 1 if x == 'Yes' else 0)
 
 # Drop unnecessary columns
-unnecessary_columns = [
-    "Ptf", "Ptfeuro", "Smf", 
-    "Minalisfiyati", "Minsatisfiyati", 
-    "Maxalisfiyati", "Maxsatisfiyati",
-    "Ptf_Lag1", "Ptf_Lag7", "Ptf_Lag30"
-]
-data = data.drop(columns=unnecessary_columns, errors='ignore')
+#unnecessary_columns = [
+#    "Ptf", "Ptfeuro", "Smf", 
+#    "Minalisfiyati", "Minsatisfiyati", 
+#    "Maxalisfiyati", "Maxsatisfiyati",
+#    "Ptf_Lag1", "Ptf_Lag7", "Ptf_Lag30"
+#]
+#data = data.drop(columns=unnecessary_columns, errors='ignore')
 
 # Create new lag columns using 'Ptfdolar'
 #data["Ptfdolar_Lag1"] = data["Ptfdolar"].shift(1)
@@ -30,8 +30,8 @@ data = data.drop(columns=unnecessary_columns, errors='ignore')
 #data["Ptfdolar_Lag30"] = data["Ptfdolar"].shift(30)
 
 # Drop rows with NaN values
+#data = data.fillna(1,inplace=True)
 data = data.dropna()
-
 # Define features and target variable
 target_column = "Ptfdolar"
 feature_columns = [
@@ -42,7 +42,7 @@ feature_columns = [
     "Izmir_temp", "Izmir_humidity",
     "Adana_temp", "Adana_humidity",
     "Gaziantep_temp", "Gaziantep_humidity",
-    "Hour", "Is_Weekend", "Mevsim","Day/Night"
+    "Hour", "Is_Weekend", "Day/Night"
 ]
 
 X = data[feature_columns].values

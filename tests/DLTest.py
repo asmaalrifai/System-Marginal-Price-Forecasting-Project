@@ -5,13 +5,13 @@ from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
 import matplotlib.pyplot as plt
 
 # Load your trained model
-model = load_model('gru_model.keras')
-#model = load_model('transformer_model.keras')
+#model = load_model('gru_model.keras')
+model = load_model('transformer_model.keras')
 #model = load_model('lstm_electricity_model.keras')
 
 # Load the cleaned data
-data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\pre\\pre2.csv')
-realdata = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\\\pre\\act2.csv')
+data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\pre\\pre1.csv')
+realdata = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\\\pre\\act1.csv')
 
 # Initial lag values (fallback if missing in data)
 initial_ptfdolar_lag1 = data['Ptfdolar_Lag1'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag1'].iloc[-1]) else 1
@@ -27,16 +27,17 @@ if data is None or realdata is None:
     raise ValueError("Failed to load one or more datasets. Check file paths.")
 
 # Modelin beklediği sütunlar
-expected_columns = [    
-    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30","Dolar",
-    "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
+expected_columns =     [
+    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30",
+    "Dolar", "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",
     "Izmir_temp", "Izmir_humidity",
     "Adana_temp", "Adana_humidity",
     "Gaziantep_temp", "Gaziantep_humidity",
-    "Hour", "Is_Weekend", "Mevsim","Day/Night"
-    ]  # Modelde kullanılan sütunlar
+    "Hour", "Is_Weekend", "Mevsim", "Day/Night", 
+    "Year", "Month", "Day"
+] # Modelde kullanılan sütunlar
 
 # Iterate over each row for recursive prediction
 for i in range(len(data)):
@@ -79,7 +80,7 @@ print(f"Mean Absolute Percentage Error (MAPE): {mape}")
 
 # Save results
 results = data[['Tarih', 'Actual_Ptfdolar', 'Predicted_Ptfdolar']]
-results.to_csv('prediction_results.csv', index=False)
+results.to_csv('transformer_prediction_results.csv', index=False)
 
 # Plot Actual vs Predicted
 plt.figure(figsize=(12, 6))
