@@ -14,14 +14,15 @@ data = pd.read_csv('22-23.csv')
 # Define features and target variable
 target_column = "Ptfdolar"
 feature_columns = [
-    "Dolar",
-    "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
+    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30",
+    "Dolar", "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",
     "Izmir_temp", "Izmir_humidity",
     "Adana_temp", "Adana_humidity",
     "Gaziantep_temp", "Gaziantep_humidity",
-    "Hour", "Is_Weekend", "Mevsim", "Day/Night"
+    "Hour", "Is_Weekend", "Mevsim", "Day/Night", 
+    "Year", "Month", "Day"
 ]
 
 X = data[feature_columns].values
