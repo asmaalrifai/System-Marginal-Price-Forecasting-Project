@@ -1,5 +1,6 @@
 import pandas as pd
 
+# Function to add time-based features
 def add_time_features(df):
     """Extracts time-based features and ensures 'Mevsim' is correctly mapped."""
 
@@ -29,13 +30,14 @@ def add_time_features(df):
 
     return df
 
+# Function to add lag features for electricity prices and Ptfdolar
 def add_lag_features(df):
-    """Creates lag features for electricity prices (SMF & PTF)."""
+    """Creates lag features for electricity prices (SMF & PTF) and Ptfdolar to improve forecasting."""
     
-    # Sort by date
+    # Sort by date (Tarih)
     df = df.sort_values("Tarih")
-
-    # Create lag features for 1-day, 7-day, and 30-day
+    
+    # Create lag features for SMF and PTF
     df["Smf_Lag1"] = df["Smf"].shift(1)
     df["Smf_Lag7"] = df["Smf"].shift(7)
     df["Smf_Lag30"] = df["Smf"].shift(30)
@@ -43,25 +45,27 @@ def add_lag_features(df):
     df["Ptf_Lag1"] = df["Ptf"].shift(1)
     df["Ptf_Lag7"] = df["Ptf"].shift(7)
     df["Ptf_Lag30"] = df["Ptf"].shift(30)
+
+    # Create lag features for Ptfdolar
+    df["Ptfdolar_Lag1"] = df["Ptfdolar"].shift(1)
+    df["Ptfdolar_Lag7"] = df["Ptfdolar"].shift(7)
+    df["Ptfdolar_Lag30"] = df["Ptfdolar"].shift(30)
     
     return df
 
-# ✅ Load the dataset FIRST before applying transformations
-df = pd.read_csv("data/processed/smfdb_cleaned.csv")
-
-# Ensure 'Tarih' is in the dataset
-df["Tarih"] = pd.to_datetime(df["Tarih"])
+# Load dataset
+df = pd.read_csv("data/processed/smfdb_cleaned.csv", parse_dates=["Tarih"])
 
 # Apply time feature extraction
 df = add_time_features(df)
 
-# Save intermediate dataset
+# Save intermediate dataset with time features
 df.to_csv("data/processed/smfdb_time_features.csv", index=False)
 print("Time-based features added and saved!")
 
 # Apply lag feature extraction
 df = add_lag_features(df)
 
-# Save final processed dataset
-df.to_csv("data/processed/smfdb_final.csv", index=False)
+# Save final processed dataset with lag features
+df.to_csv("data/processed/smfdb_final_with_lags.csv", index=False)
 print("Lag features added and final dataset saved!")

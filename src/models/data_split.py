@@ -1,7 +1,7 @@
 import pandas as pd
 
-# Load the processed dataset
-df = pd.read_csv("data/processed/smfdb_final.csv", parse_dates=["Tarih"], index_col="Tarih")
+# Load the processed dataset with lag features
+df = pd.read_csv("data/processed/smfdb_final_with_lags.csv", parse_dates=["Tarih"], index_col="Tarih")
 
 # Define test start and end dates
 test_dates = [
@@ -23,4 +23,4 @@ for i, (train_end, test_end) in enumerate(test_dates):
     train_df.to_csv(f"data/processed/modeling/train_data_{i+1}.csv")
     test_df.to_csv(f"data/processed/modeling/test_data_{i+1}.csv")
 
-print("Training and Testing Data Prepared for 7-Day Evaluation.")
+print("Training and Testing Data Prepared for 7-Day Evaluation with Ptfdolar lag features.")
