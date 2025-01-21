@@ -10,21 +10,11 @@ import matplotlib.pyplot as plt
 # Load the dataset
 data = pd.read_csv('22-23.csv')
 
-# Drop unnecessary columns
-unnecessary_columns = [
-    "Ptf", "Ptfeuro", "Smf", 
-    "Minalisfiyati", "Minsatisfiyati", 
-    "Maxalisfiyati", "Maxsatisfiyati"
-]
-data = data.drop(columns=unnecessary_columns, errors='ignore')
-
-# Drop rows with NaN values
-data = data.dropna()
 
 # Define features and target variable
 target_column = "Ptfdolar"
 feature_columns = [
-    "Ptfdolar_Lag1", "Ptfdolar_Lag7", "Ptfdolar_Lag30", "Dolar",
+    "Dolar",
     "Istanbul_anadolu_temp", "Istanbul_anadolu_humidity",
     "Istanbul_avrupa_temp", "Istanbul_avrupa_humidity",
     "Bursa_temp", "Bursa_humidity",

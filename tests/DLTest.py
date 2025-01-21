@@ -5,16 +5,18 @@ from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
 import matplotlib.pyplot as plt
 
 # Load your trained model
-model = load_model('lstm_electricity_model.keras')
+model = load_model('gru_model.keras')
+#model = load_model('transformer_model.keras')
+#model = load_model('lstm_electricity_model.keras')
 
 # Load the cleaned data
-data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\pre\\pre1.csv')
-realdata = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\\\pre\\act1.csv')
+data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\pre\\pre2.csv')
+realdata = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\\\pre\\act2.csv')
 
 # Initial lag values (fallback if missing in data)
-initial_ptfdolar_lag1 = data['Ptfdolar_Lag1'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag1'].iloc[-1]) else 0.5
-initial_ptfdolar_lag7 = data['Ptfdolar_Lag7'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag7'].iloc[-1]) else 0.5
-initial_ptfdolar_lag30 = data['Ptfdolar_Lag30'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag30'].iloc[-1]) else 0.5
+initial_ptfdolar_lag1 = data['Ptfdolar_Lag1'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag1'].iloc[-1]) else 1
+initial_ptfdolar_lag7 = data['Ptfdolar_Lag7'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag7'].iloc[-1]) else 1
+initial_ptfdolar_lag30 = data['Ptfdolar_Lag30'].iloc[-1] if not pd.isna(data['Ptfdolar_Lag30'].iloc[-1]) else 1
 
 # Prepare for recursive prediction
 predictions = []
