@@ -6,7 +6,7 @@ from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.callbacks import EarlyStopping
 from sklearn.metrics import mean_squared_error, r2_score
 import matplotlib.pyplot as plt
-
+#lstm model
 # Load the dataset
 data = pd.read_csv('C:\\Users\\amust\\Desktop\\learning-from-data-asma-ahmet\\learning-from-data-asma-ahmet\\22-23.csv')
 
