@@ -15,8 +15,8 @@ os.makedirs("results", exist_ok=True)
 os.makedirs("results/graphs", exist_ok=True)
 
 # Define test and train files
-test_files = ["test_data_1.csv", "test_data_2.csv", "test_data_3.csv"] #
-train_files = ["train_data_1.csv", "train_data_2.csv", "train_data_3.csv"] #
+test_files = ["test_data_1.csv", "test_data_2.csv", "test_data_3.csv"] 
+train_files = ["train_data_1.csv", "train_data_2.csv", "train_data_3.csv"] 
 
 # Function to calculate SMAPE (Fixing MAPE issue)
 def smape(y_true, y_pred):
@@ -102,7 +102,7 @@ def train_svr(X_train, y_train, X_test, y_test, test_file):
     test_metrics = evaluate_model(y_test, test_predictions)
 
     # **Print Final Model Performance**
-    print(f"📌 {test_file} - SVR Model:")
+    print(f"====={test_file} - SVR Model:======")
     print(f"   Train MAE: {train_metrics['MAE']:.4f} | Test MAE: {test_metrics['MAE']:.4f}")
     print(f"   Train SMAPE: {train_metrics['SMAPE (%)']:.2f}% | Test SMAPE: {test_metrics['SMAPE (%)']:.2f}%")
     print(f"   Train RMSE: {train_metrics['RMSE']:.4f} | Test RMSE: {test_metrics['RMSE']:.4f}")
@@ -137,7 +137,7 @@ def train_xgboost(X_train, y_train, X_test, y_test, test_file):
     test_metrics = evaluate_model(y_test, test_predictions)
 
     # **Print Final Model Performance**
-    print(f"📌 {test_file} - XGBoost Model:")
+    print(f"======{test_file} - XGBoost Model:======")
     print(f"   Train MAE: {train_metrics['MAE']:.4f} | Test MAE: {test_metrics['MAE']:.4f}")
     print(f"   Train SMAPE: {train_metrics['SMAPE (%)']:.2f}% | Test SMAPE: {test_metrics['SMAPE (%)']:.2f}%")
     print(f"   Train RMSE: {train_metrics['RMSE']:.4f} | Test RMSE: {test_metrics['RMSE']:.4f}")
